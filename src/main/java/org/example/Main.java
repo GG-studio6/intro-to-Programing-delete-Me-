@@ -21,9 +21,10 @@ ls -a: list all files/directories
 
         Student student = new Student("Mike");
 
-        System.out.println(student);
-
         Course course = new Course("java");
-        System.out.println(course);
+
+        student.registerCourse(course);
+
+        System.out.println(student);   // toString
     }
 }

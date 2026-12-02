@@ -19,4 +19,11 @@ public class Course {
         this.name = name;
         this.students = new ArrayList<>();
     }
+
+    public String toSimplifiedString() {
+        return "Student{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                '}';
+    }
 }

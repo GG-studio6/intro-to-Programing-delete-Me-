@@ -5,7 +5,7 @@ import lombok.ToString;
 
 import java.util.ArrayList;
 
-@ToString
+
 @Getter
 public class Student {
     private String id;
@@ -18,5 +18,28 @@ public class Student {
         this.id = String.format("%04d", nextId);
         this.name = name;
         this.courses = new ArrayList<>();
+    }
+
+    public void registerCourse (Course course) {
+        courses.add(course);  // add the course to the student object
+        course.getStudents().add(this);  // add the student to the course object
+    }
+
+
+    @Override
+    public String toString() {
+
+        String message = "Student{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", courses=[";
+
+        for (Course course : courses) {
+            message += course.toSimplifiedString() + ",";
+        }
+
+        message += ']';
+
+        return message;
     }
 }
